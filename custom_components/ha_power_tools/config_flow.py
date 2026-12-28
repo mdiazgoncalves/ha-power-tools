@@ -4,8 +4,14 @@ import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.core import callback
+from homeassistant.data_entry_flow import section
+from homeassistant.helpers.selector import (
+    SelectSelector,
+    SelectSelectorConfig,
+    SelectSelectorMode,
+)
 
-from .const import DOMAIN, MODE, MODES, OPTION_IDS, REPORT, DISMISS, RESTORE
+from .const import DOMAIN, MODE, MODES, OPTION_IDS, REPORT
 
 
 class PowerToolsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -37,43 +43,10 @@ class PowerToolsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 
 class PowerToolsOptionsFlow(config_entries.OptionsFlow):
-    """Configure independent administrative tools."""
+    """Configure independent administrative tools in one form."""
 
     async def async_step_init(self, user_input=None):
-        """Display the available tools."""
-        return self.async_show_menu(
-            step_id="init",
-            menu_options=[
-                "administrative_warnings",
-            ],
-        )
-
-    async def async_step_administrative_warnings(self, user_input=None):
-        """Select the administrative warning mode."""
-        current_mode = self.config_entry.options.get(MODE, REPORT)
-
-        return self.async_show_menu(
-            step_id="administrative_warnings",
-            menu_options=list(MODES),
-            description_placeholders={
-                "current_mode": current_mode.capitalize(),
-            },
-        )
-
-    async def async_step_report(self, user_input=None):
-        """Configure report-only mode."""
-        return self._warning_options(REPORT, user_input)
-
-    async def async_step_dismiss(self, user_input=None):
-        """Configure warning acknowledgement."""
-        return self._warning_options(DISMISS, user_input)
-
-    async def async_step_restore(self, user_input=None):
-        """Configure warning restoration."""
-        return self._warning_options(RESTORE, user_input)
-
-    def _warning_options(self, mode, user_input=None):
-        """Configure selected warnings for the chosen mode."""
+        """Show and save all available tools."""
         options = self.config_entry.options
 
         if user_input is not None:
@@ -81,17 +54,36 @@ class PowerToolsOptionsFlow(config_entries.OptionsFlow):
                 title="",
                 data={
                     **options,
-                    **user_input,
-                    MODE: mode,
+                    **user_input["administrative_warnings"],
                 },
             )
 
-        fields = {
-            vol.Required(key, default=options.get(key, False)): bool
+        mode = options.get(MODE, REPORT)
+
+        warning_fields = {
+            vol.Required(key, default=options.get(key) is True): bool
             for key in OPTION_IDS
         }
 
+        warning_fields[
+            vol.Required(
+                MODE,
+                default=mode if mode in MODES else REPORT,
+            )
+        ] = SelectSelector(
+            SelectSelectorConfig(
+                options=list(MODES),
+                mode=SelectSelectorMode.LIST,
+                translation_key="warning_mode",
+            )
+        )
+
         return self.async_show_form(
-            step_id=mode,
-            data_schema=vol.Schema(fields),
+            step_id="init",
+            data_schema=vol.Schema({
+                vol.Required("administrative_warnings"): section(
+                    vol.Schema(warning_fields),
+                    {"collapsed": False},
+                ),
+            }),
         )
