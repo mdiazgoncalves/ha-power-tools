@@ -17,14 +17,12 @@
         "sections": {
           "administrative_warnings": {
             "name": "Administrative warnings",
-            "description": "Manage selected warnings. Supervisor checks and health restrictions remain active.",
             "data": {
-              "unsupported_os": "Unsupported operating system",
-              "unsupported_software": "Unsupported software",
-              "mode": "Action for selected warnings"
+              "warnings": "Warnings",
+              "mode": "Action"
             },
             "data_description": {
-              "mode": "Dismiss and restore are applied immediately and every five minutes. Leave unchanged stops both actions without restoring previously dismissed warnings."
+              "mode": "Applied every five minutes. Leave unchanged does not restore dismissed warnings. Supervisor checks remain active."
             }
           }
         }
@@ -32,11 +30,17 @@
     }
   },
   "selector": {
+    "warning_types": {
+      "options": {
+        "unsupported_os": "Unsupported operating system",
+        "unsupported_software": "Unsupported software"
+      }
+    },
     "warning_mode": {
       "options": {
-        "report": "Leave unchanged (keep current visibility)",
-        "dismiss": "Dismiss (hide selected warnings from Repairs)",
-        "restore": "Restore (show selected active warnings again)"
+        "report": "Leave unchanged",
+        "dismiss": "Dismiss (hide from Repairs)",
+        "restore": "Restore (show in Repairs)"
       }
     }
   }

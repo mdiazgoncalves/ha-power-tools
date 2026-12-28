@@ -46,43 +46,67 @@ class PowerToolsOptionsFlow(config_entries.OptionsFlow):
     """Configure independent administrative tools in one form."""
 
     async def async_step_init(self, user_input=None):
-        """Show and save all available tools."""
+        """Show compact administrative tool settings."""
         options = self.config_entry.options
 
         if user_input is not None:
+            warnings = user_input["administrative_warnings"]
+            selected = set(warnings["warnings"])
+
             return self.async_create_entry(
                 title="",
                 data={
                     **options,
-                    **user_input["administrative_warnings"],
+                    MODE: warnings[MODE],
+                    **{key: key in selected for key in OPTION_IDS},
                 },
             )
 
         mode = options.get(MODE, REPORT)
 
-        warning_fields = {
-            vol.Required(key, default=options.get(key) is True): bool
-            for key in OPTION_IDS
-        }
+        warning_choices = [
+            {"value": "unsupported_os", "label": "Unsupported operating system"},
+            {"value": "unsupported_software", "label": "Unsupported software"},
+        ]
 
-        warning_fields[
+        mode_choices = [
+            {"value": "report", "label": "Leave unchanged"},
+            {"value": "dismiss", "label": "Dismiss (hide from Repairs)"},
+            {"value": "restore", "label": "Restore (show in Repairs)"},
+        ]
+
+        fields = {
+            vol.Required(
+                "warnings",
+                default=[
+                    key for key in OPTION_IDS
+                    if options.get(key) is True
+                ],
+            ): SelectSelector(
+                SelectSelectorConfig(
+                    options=warning_choices,
+                    multiple=True,
+                    mode=SelectSelectorMode.DROPDOWN,
+                    translation_key="warning_types",
+                )
+            ),
             vol.Required(
                 MODE,
                 default=mode if mode in MODES else REPORT,
-            )
-        ] = SelectSelector(
-            SelectSelectorConfig(
-                options=list(MODES),
-                mode=SelectSelectorMode.LIST,
-                translation_key="warning_mode",
-            )
-        )
+            ): SelectSelector(
+                SelectSelectorConfig(
+                    options=mode_choices,
+                    mode=SelectSelectorMode.DROPDOWN,
+                    translation_key="warning_mode",
+                )
+            ),
+        }
 
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema({
                 vol.Required("administrative_warnings"): section(
-                    vol.Schema(warning_fields),
+                    vol.Schema(fields),
                     {"collapsed": False},
                 ),
             }),
