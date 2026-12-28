@@ -39,3 +39,12 @@ data/
 *~
 .DS_Store
 Thumbs.db
+
+# Local LLM context exports
+/llm/
+/.llm-export.*/
+
+# Local LLM development tools and generated context
+/llm.sh
+/llm_rules.txt
+/llm/
