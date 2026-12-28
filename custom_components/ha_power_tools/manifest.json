@@ -1,0 +1,13 @@
+{
+  "domain": "ha_power_tools",
+  "name": "HA Power Tools",
+  "after_dependencies": ["hassio"],
+  "codeowners": ["@mdiazgoncalves"],
+  "config_flow": true,
+  "documentation": "https://github.com/mdiazgoncalves/ha-power-tools",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/mdiazgoncalves/ha-power-tools/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

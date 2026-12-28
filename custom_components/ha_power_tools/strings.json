@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HA Power Tools",
+        "description": "Install without changing any repairs. You can explicitly select administrative warnings in Configure afterwards."
+      }
+    },
+    "abort": {
+      "already_configured": "HA Power Tools is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Administrative warnings",
+        "description": "Report makes no changes. Dismiss acknowledges selected warnings. Restore removes their acknowledgement. The original Supervisor checks remain active; updates blocked by system health remain blocked.",
+        "data": {
+          "mode": "Mode",
+          "unsupported_os": "Unsupported operating system",
+          "unsupported_software": "Unsupported software"
+        }
+      }
+    }
+  }
+}
