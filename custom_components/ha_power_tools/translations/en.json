@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "HA Power Tools",
-        "description": "Install without changing any repairs. You can explicitly select administrative warnings in Configure afterwards."
+        "description": "Install HA Power Tools without changing any system settings. Individual tools can be configured afterwards."
       }
     },
     "abort": {
@@ -13,10 +13,49 @@
   "options": {
     "step": {
       "init": {
+        "title": "HA Power Tools",
+        "description": "Select the administrative tool you want to configure.",
+        "menu_options": {
+          "administrative_warnings": "Administrative warnings"
+        },
+        "menu_option_descriptions": {
+          "administrative_warnings": "Manage the visibility of selected administrative warnings."
+        }
+      },
+      "administrative_warnings": {
         "title": "Administrative warnings",
-        "description": "Report makes no changes. Dismiss acknowledges selected warnings. Restore removes their acknowledgement. The original Supervisor checks remain active; updates blocked by system health remain blocked.",
+        "description": "Current mode: {current_mode}. Supervisor checks remain active and system health restrictions remain unchanged.",
+        "menu_options": {
+          "report": "Report only",
+          "dismiss": "Dismiss warnings",
+          "restore": "Restore warnings"
+        },
+        "menu_option_descriptions": {
+          "report": "Leave all warnings unchanged. Previously dismissed warnings remain dismissed.",
+          "dismiss": "Acknowledge selected administrative warnings immediately and every five minutes, hiding them from Repairs.",
+          "restore": "Make selected active warnings visible again, including warnings that were previously acknowledged manually."
+        }
+      },
+      "report": {
+        "title": "Report only",
+        "description": "No warnings will be dismissed or restored. Select which warnings to monitor.",
         "data": {
-          "mode": "Mode",
+          "unsupported_os": "Unsupported operating system",
+          "unsupported_software": "Unsupported software"
+        }
+      },
+      "dismiss": {
+        "title": "Dismiss warnings",
+        "description": "Select the administrative warnings to hide from Repairs. Supervisor checks remain active.",
+        "data": {
+          "unsupported_os": "Unsupported operating system",
+          "unsupported_software": "Unsupported software"
+        }
+      },
+      "restore": {
+        "title": "Restore warnings",
+        "description": "Select the administrative warnings to make visible again if they are still active.",
+        "data": {
           "unsupported_os": "Unsupported operating system",
           "unsupported_software": "Unsupported software"
         }
